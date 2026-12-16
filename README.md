@@ -1,10 +1,11 @@
 # 이장원 포트폴리오
 
+[포트폴리오](https://jangwonii.github.io/)
+
 현재 디자인은 브라우저에서 `docs/index.html`을 열어 확인할 수 있습니다. 설치나 빌드 없이 동작합니다.
 
 - `docs/index.html`: 소개, 프로젝트, 수상, 자격증 및 공개 저장소
 - `docs/styles.css`: 반응형 레이아웃과 글꼴 설정
-- `DESIGN.md`: 현재 디자인의 시각 체계와 상호작용
 
 ## 배포 설정
 
