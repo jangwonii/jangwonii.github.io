@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="영상 AI와 AI 에이전트를 개발하는 이장원의 포트폴리오">
+  <meta name="theme-color" content="#ffffff">
+  <title>이장원 · AI 엔지니어</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#about">본문으로 이동</a>
+  <header class="site-header layout">
+    <a class="home-link" href="#about" aria-label="이장원 소개">이장원</a>
+    <nav aria-label="포트폴리오">
+      <a href="#projects">프로젝트</a>
+      <a href="#awards">수상</a>
+      <a href="#certifications">자격증</a>
+    </nav>
+    <a class="external github" href="https://github.com/jangwonii">GitHub<span class="arrow" aria-hidden="true"></span></a>
+  </header>
+
+  <main class="layout">
+    <section id="about" class="intro" aria-labelledby="name">
+      <div class="identity">
+        <h1 id="name">이장원</h1>
+        <p class="profession" lang="en">AI Engineer</p>
+      </div>
+      <div class="bio">
+        <p class="bio-lead">현장 영상 AI를 평가하고,<br class="desktop-break"> 근거를 찾는 AI 에이전트를<br class="desktop-break"> 설계합니다.</p>
+        <p class="bio-meta">벡터시스 개발팀 연구원 <span>·</span> 단국대학교 소프트웨어학과</p>
+      </div>
+    </section>
+
+    <section id="projects" class="chapter" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="chapter-label">프로젝트</h2>
+      <div class="project-content">
+        <article class="feature" aria-labelledby="bull-title">
+          <div class="feature-intro">
+            <h3 id="bull-title" lang="en">Bull &amp; Bear</h3>
+            <p class="role">AI Worker 설계 및 개발</p>
+            <p class="description">같은 종목 자료를 받은 두 AI가 매수와 매도 관점에서 토론합니다. LangGraph로 토론과 중재 판정의 흐름을 구성하고, 근거를 조회하는 도구를 연결했습니다.</p>
+          </div>
+
+          <figure class="cost">
+            <figcaption>
+              <span>토론 1회당 평균 비용</span>
+              <span class="reduction">23.0% 감소</span>
+            </figcaption>
+            <div class="cost-lines">
+              <div class="cost-row">
+                <span class="cost-label">무캐시</span>
+                <span class="cost-track" aria-hidden="true"><span class="cost-before"></span></span>
+                <span class="cost-value">$0.3595</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">캐시 적용</span>
+                <span class="cost-track" aria-hidden="true"><span class="cost-after"></span></span>
+                <span class="cost-value">$0.2767</span>
+              </div>
+            </div>
+            <p>동일한 종목 스냅샷 2개 비교</p>
+          </figure>
+
+          <details class="disclosure feature-detail">
+            <summary><span>설계와 측정 조건</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="detail-content">
+              <p>종목 자료를 공통 스냅샷으로 만들고, Bull·Bear의 입론·반박·최종 변론을 거쳐 중재자가 판정하도록 설계했습니다. 조회 가능한 근거로는 기준 자료, 뉴스 본문, 이전 발언을 제공했습니다.</p>
+              <p>공통 규칙과 고정 스냅샷을 입력 앞부분에 모았습니다. NAVER 토론 1회에서 입력 토큰 136,378개 중 84,856개(62.2%)를 캐시에서 재사용했습니다.</p>
+              <a class="external" href="https://github.com/jangwonii/bull-and-bear">Bull &amp; Bear 코드<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </details>
+        </article>
+
+        <div class="work-list" aria-label="다른 프로젝트">
+          <details class="disclosure work">
+            <summary><span class="work-title">산업안전 영상 AI</span><span class="work-context">벡터시스</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="detail-content"><p>CCTV 영상에서 폭행·낙상·정상 행동을 구분하는 모델을 학습하고 평가했습니다. YOLO Pose를 활용한 자세 분석과 CVAT Serverless 자동 라벨링, 실시간 추론 환경을 구성했습니다.</p></div>
+          </details>
+          <details class="disclosure work">
+            <summary><span class="work-title" lang="en">Conquer Health</span><span class="work-context">Hackathon-AIM</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="detail-content">
+              <p>의료 대화 시스템에서 LLM과 MCP 도구를 연동했습니다. 실패 사례를 바탕으로 외부 근거가 필요한 질문에 RAG를 선택적으로 적용하도록 개선했습니다.</p>
+              <a class="external" href="https://github.com/Hackathon-AIM/health-conquer-submission">팀 제출 코드<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </details>
+          <details class="disclosure work">
+            <summary><span class="work-title">Union · 택시팟</span><span class="work-context">dku-union</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="detail-content">
+              <p>같은 방향으로 이동하는 사람이 택시비를 나눌 수 있도록 만든 Union SDK 기반 미니앱입니다. 택시팟 검색·생성, 참여 승인, 오픈채팅 연결을 지원합니다.</p>
+              <a class="external" href="https://github.com/jangwonii/mini-app-union-taxi-pot">미니앱 코드<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </details>
+          <details class="disclosure work">
+            <summary><span class="work-title" lang="en">FinRoute</span><span class="work-context">금융 상담 지원</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="detail-content">
+              <p>상담사가 재무 상태와 자산 배분안을 검토하도록 돕습니다. 금융상품 문서에서 검색한 근거를 상담 제안서에 연결합니다.</p>
+              <a class="external" href="https://github.com/jangwonii/FinRoute">FinRoute 코드<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </details>
+        </div>
+
+        <details id="repository-list" class="disclosure repositories">
+          <summary><span>공개 저장소</span><span class="plus" aria-hidden="true"></span></summary>
+          <ul class="repo-list">
+            <li>
+              <a href="https://github.com/jangwonii/bull-and-bear">
+                <span class="repo-name">bull-and-bear<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">매수·매도 AI 에이전트의 토론과 중재 판정을 구현한 투자 학습 프로젝트</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/FinRoute">
+                <span class="repo-name">FinRoute<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">재무 분석과 금융상품 문서 검색을 결합한 상담 지원 도구</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/mini-app-union-taxi-pot">
+                <span class="repo-name">mini-app-union-taxi-pot<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">같은 방향으로 가는 사람끼리 택시비를 나누는 Union 미니앱</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/onequeue_mcp">
+                <span class="repo-name">onequeue_mcp<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">AI 에이전트의 프로젝트 점검과 브라우저 검증을 돕는 로컬 MCP 서버</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/onequeue_vi">
+                <span class="repo-name">onequeue_vi<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">친구와 7일 동안 습관을 실천하고 인증을 공유하는 SEVEN 웹 앱</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/TripTogether">
+                <span class="repo-name">TripTogether<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">여행을 기록하는 저널 웹 앱</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/korean-prompt-injection-defense">
+                <span class="repo-name">korean-prompt-injection-defense<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">한국어 프롬프트 인젝션을 탐지하고 대응 정책을 제안하는 방어 파이프라인</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/contract_gaurdian">
+                <span class="repo-name">contract_gaurdian<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">OCR과 LLM으로 계약서 조항별 위험을 분석하고 보고서를 만드는 데모</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/eyetracker">
+                <span class="repo-name">eyetracker<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">웹캠으로 시선을 추정해 Windows 마우스 커서를 움직이는 프로토타입</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/Sierpinski-Carpet">
+                <span class="repo-name">Sierpinski-Carpet<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">분할 깊이와 색상을 바꿔 시에르핀스키 카펫을 그리는 WebGL 과제</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/Project-Evaluation-Website">
+                <span class="repo-name">Project-Evaluation-Website<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">프로젝트에 평점을 매기고 평가 결과를 확인하는 웹사이트</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/VeloPack_auto_update_test">
+                <span class="repo-name">VeloPack_auto_update_test<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">Velopack 자동 업데이트 테스트용 저장소</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/nextjs_study">
+                <span class="repo-name">nextjs_study<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">Next.js 학습용 저장소</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/BookSumUp">
+                <span class="repo-name">BookSumUp<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">도서 정보를 검색하고 요약을 확인하는 웹 서비스</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/nebula-client">
+                <span class="repo-name">nebula-client<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">Nebula의 FastAPI 서버 코드</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/pytorch-example">
+                <span class="repo-name">pytorch-example<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">이미지 분류와 언어 모델링 등을 담은 PyTorch 예제 모음</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jangwonii/jangwonii">
+                <span class="repo-name">jangwonii<span class="arrow" aria-hidden="true"></span></span>
+                <span class="repo-description">이장원의 프로젝트와 기술 스택을 정리한 GitHub 프로필</span>
+              </a>
+            </li>
+          </ul>
+          <a class="external all-repos" href="https://github.com/jangwonii?tab=repositories">GitHub에서 전체 보기<span class="arrow" aria-hidden="true"></span></a>
+        </details>
+      </div>
+    </section>
+
+    <section id="awards" class="chapter award" aria-labelledby="awards-title">
+      <h2 id="awards-title" class="chapter-label">수상</h2>
+      <div class="award-entry">
+        <div>
+          <h3>Conquer Health 벤치마크상</h3>
+          <p>루닛 해커톤 · 팀 AIM</p>
+        </div>
+        <time datetime="2026-08">2026.08</time>
+      </div>
+    </section>
+
+    <section id="certifications" class="chapter certifications" aria-labelledby="certifications-title">
+      <h2 id="certifications-title" class="chapter-label">자격증</h2>
+    </section>
+  </main>
+  <footer class="site-footer layout"><a href="#about">맨 위로</a></footer>
+</body>
+</html>
