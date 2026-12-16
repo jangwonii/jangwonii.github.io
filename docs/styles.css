@@ -355,6 +355,15 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 
+.award-certificate {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .site-footer {
   display: flex;
   justify-content: end;
@@ -372,6 +381,7 @@ a { color: inherit; text-decoration: none; }
   }
 
   .disclosure summary:hover { color: var(--accent); }
+  .award-entry:hover h3 { color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
