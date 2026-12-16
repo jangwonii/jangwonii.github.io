@@ -189,6 +189,16 @@ a { color: inherit; text-decoration: none; }
 
 .bio-meta span { margin-inline: 3px; }
 
+.bio-email {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.bio-email a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .chapter {
   display: grid;
   grid-template-columns: minmax(102px, .26fr) minmax(0, 1fr);
