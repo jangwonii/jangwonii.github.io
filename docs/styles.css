@@ -315,6 +315,11 @@ a { color: inherit; text-decoration: none; }
   text-underline-offset: .25em;
 }
 
+.award-list {
+  display: grid;
+  gap: 28px;
+}
+
 .award-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
