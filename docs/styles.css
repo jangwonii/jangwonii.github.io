@@ -117,14 +117,14 @@ a { color: inherit; text-decoration: none; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 30px;
+  grid-template-columns: minmax(0, .84fr) minmax(0, .82fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 24px;
   padding-block: clamp(64px, 12vw, 145px) clamp(52px, 8vw, 93px);
 }
 
 .identity h1 {
-  font-size: clamp(64px, 10.5vw, 96px);
+  font-size: clamp(64px, 8vw, 96px);
   line-height: .99;
   font-weight: 790;
   letter-spacing: -.04em;
@@ -137,6 +137,38 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.15;
   letter-spacing: -.025em;
 }
+
+.intro-photos {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 225px;
+  justify-self: center;
+}
+
+.intro-photo {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 4px solid var(--paper);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 2px 5px rgb(0 0 0 / .06), 0 9px 22px rgb(0 0 0 / .09);
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-mirror { left: 0; top: 29px; transform: rotate(-10deg); }
+.photo-mirror img { transform: scale(1.35); transform-origin: 51% 42%; }
+.photo-summer { right: 0; top: 36px; transform: rotate(10deg); }
+.photo-outdoors { left: 29%; top: 9px; transform: rotate(-2deg); }
+.photo-outdoors img { transform: scale(1.4); transform-origin: 49% 49%; }
 
 .bio { padding-bottom: 2px; }
 
@@ -424,6 +456,13 @@ a { color: inherit; text-decoration: none; }
   .external:active .arrow { transform: scale(.88); }
 }
 
+@media (min-width: 621px) and (max-width: 1000px) {
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; }
+  .identity { grid-column: 1; grid-row: 1; }
+  .intro-photos { grid-column: 1; grid-row: 2; max-width: 260px; height: 205px; justify-self: start; }
+  .bio { grid-column: 2; grid-row: 1 / 3; }
+}
+
 @media (max-width: 860px) {
   .chapter { grid-template-columns: minmax(0, 1fr); }
 }
@@ -440,6 +479,7 @@ a { color: inherit; text-decoration: none; }
   .site-header nav { justify-content: center; gap: 3px; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 25px; padding-block: 52px 41px; }
   .identity h1 { font-size: clamp(57px, 12vw, 74px); }
+  .intro-photos { width: min(280px, 88%); height: 218px; margin-block: 5px 0; }
   .bio-lead { text-wrap: wrap; }
   .bio-meta { margin-top: 10px; }
   .desktop-break { display: none; }
