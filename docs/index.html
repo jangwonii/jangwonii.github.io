@@ -6,7 +6,7 @@
   <meta name="description" content="영상 AI와 AI 에이전트를 개발하는 이장원의 포트폴리오">
   <meta name="theme-color" content="#ffffff">
   <title>이장원 · AI 엔지니어</title>
-  <link rel="stylesheet" href="./styles.css?v=20261216-award-links">
+  <link rel="stylesheet" href="./styles.css?v=20261216-project-descriptions">
 </head>
 <body>
   <a class="skip-link" href="#about">본문으로 이동</a>
@@ -49,35 +49,134 @@
           <details class="disclosure work">
             <summary><span class="work-title" lang="en">Bull &amp; Bear</span><span class="work-context">AI Worker 설계 및 개발</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="detail-content">
-              <p>같은 종목 자료를 받은 두 AI가 매수와 매도 관점에서 토론합니다. LangGraph로 토론과 중재 판정의 흐름을 구성하고, 근거를 조회하는 도구를 연결했습니다.</p>
-              <p>종목 자료를 공통 스냅샷으로 만들고, Bull·Bear의 입론·반박·최종 변론을 거쳐 중재자가 판정하도록 설계했습니다. 조회 가능한 근거로는 기준 자료, 뉴스 본문, 이전 발언을 제공했습니다.</p>
-              <p>공통 규칙과 고정 스냅샷을 입력 앞부분에 모았습니다. 동일한 종목 스냅샷 2개를 비교했을 때, 토론 1회당 평균 비용은 $0.3595에서 $0.2767로 23.0% 감소했습니다. NAVER 토론 1회에서 입력 토큰 136,378개 중 84,856개(62.2%)를 캐시에서 재사용했습니다.</p>
-              <a class="external" href="https://github.com/jangwonii/bull-and-bear">Bull &amp; Bear 코드<span class="arrow" aria-hidden="true"></span></a>
+              <p>매수·매도 AI의 토론을 읽고 사용자가 먼저 판단한 뒤, AI 중재자의 판정과 실제 주가 변화를 비교하는 투자 학습 서비스입니다.</p>
+              <dl class="project-facts">
+                <div>
+                  <dt>담당</dt>
+                  <dd>Python AI Worker의 설계·개발을 맡았습니다. 종목 자료 수집과 공통 스냅샷 구성, 역할별 실행 흐름, 도구 연결과 응답 검증을 구현했습니다.</dd>
+                </div>
+                <div>
+                  <dt>핵심 구현</dt>
+                  <dd>LangGraph로 입론·반박·최종변론의 총 6개 발언과 중재자 판정을 연결했습니다. 기준 자료·뉴스 본문·이전 발언을 조회하는 Agent Loop를 만들고, 근거 연결 검증과 도구 호출 기록·횟수 제한을 적용했습니다.</dd>
+                </div>
+                <div>
+                  <dt>비용 개선</dt>
+                  <dd>공통 규칙과 고정 스냅샷을 입력 앞부분에 모아 캐시 재사용 범위를 늘렸습니다. 동일한 종목 스냅샷 2개 비교에서 토론 1회당 평균 비용을 $0.3595에서 $0.2767로 23.0% 줄였습니다. 별도 NAVER 토론 1회에서는 입력 토큰 캐시 재사용률 62.2%를 측정했습니다.</dd>
+                </div>
+                <div>
+                  <dt>사용 기술</dt>
+                  <dd>Python · FastAPI · LangGraph · Claude · Tool Calling · SSE</dd>
+                </div>
+              </dl>
+              <div class="project-links">
+                <a class="external" href="https://github.com/jangwonii/bull-and-bear">Bull &amp; Bear 코드<span class="arrow" aria-hidden="true"></span></a>
+              </div>
             </div>
           </details>
           <details class="disclosure work">
             <summary><span class="work-title">산업안전 영상 AI</span><span class="work-context">벡터시스</span><span class="plus" aria-hidden="true"></span></summary>
-            <div class="detail-content"><p>CCTV 영상에서 폭행·낙상·정상 행동을 구분하는 모델을 학습하고 평가했습니다. YOLO Pose를 활용한 자세 분석과 CVAT Serverless 자동 라벨링, 실시간 추론 환경을 구성했습니다.</p></div>
+            <div class="detail-content">
+              <p>CCTV 영상에서 폭행·낙상·정상 행동을 구분하고, 여러 작업자의 자세를 분석하는 산업안전 영상 AI 업무입니다.</p>
+              <dl class="project-facts">
+                <div>
+                  <dt>모델 학습</dt>
+                  <dd>행동 인식 모델을 학습·평가하고 현장 영상 데이터를 활용해 재학습했습니다. YOLO Pose로 다중 작업자를 검출하고 자세를 분석하는 작업도 진행했습니다.</dd>
+                </div>
+                <div>
+                  <dt>데이터 구축</dt>
+                  <dd>CVAT Serverless 자동 라벨링 환경을 구축·개선했습니다. YOLO Pose를 학습 데이터 구축에 적용해 영상 데이터 준비와 모델 학습 흐름을 연결했습니다.</dd>
+                </div>
+                <div>
+                  <dt>추론 환경</dt>
+                  <dd>CCTV 영상을 입력받는 실시간 추론 환경을 구성하고 실행 조건을 점검했습니다. 데이터 구축부터 학습·평가, 현장 영상 추론까지 이어지는 과정을 다뤘습니다.</dd>
+                </div>
+                <div>
+                  <dt>사용 기술</dt>
+                  <dd>Action Recognition · YOLO Pose · CVAT Serverless · 실시간 영상 추론</dd>
+                </div>
+              </dl>
+            </div>
           </details>
           <details class="disclosure work">
             <summary><span class="work-title" lang="en">Conquer Health</span><span class="work-context">Hackathon-AIM</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="detail-content">
-              <p>의료 대화 시스템에서 LLM과 MCP 도구를 연동했습니다. 실패 사례를 바탕으로 외부 근거가 필요한 질문에 RAG를 선택적으로 적용하도록 개선했습니다.</p>
-              <a class="external" href="https://github.com/Hackathon-AIM/health-conquer-submission">팀 제출 코드<span class="arrow" aria-hidden="true"></span></a>
+              <p>루닛의 의료 파운데이션 모델을 활용해 의료 질문에 대한 답변의 품질과 완결성을 개선한 해커톤 프로젝트입니다. 프롬프트, 외부 도구 연동, 질문에 따른 검색 기준을 조정했습니다.</p>
+              <dl class="project-facts">
+                <div>
+                  <dt>담당</dt>
+                  <dd>대회 실행·평가 환경에서 LLM과 MCP 외부 도구를 연동했습니다. 평가 결과와 실패 사례를 분석해 실행 지침과 도구 호출 기준을 개선했습니다.</dd>
+                </div>
+                <div>
+                  <dt>실행 구조</dt>
+                  <dd>모델의 직접 답변을 기본으로 두고, 공식 데이터가 필요한 질문에 선택적으로 MCP 조회를 적용하는 팀 시스템입니다. 질문 유형과 외부 근거의 필요성을 기준으로 검색을 사용하도록 조정했습니다.</dd>
+                </div>
+                <div>
+                  <dt>팀 성과</dt>
+                  <dd>팀 공동 성과로 HealthBench 기반 벤치마크 평가에서 최고 점수를 기록해 벤치마크상을 수상했습니다.</dd>
+                </div>
+                <div>
+                  <dt>사용 기술</dt>
+                  <dd>Python · Lunit L2-preview · MCP · RAG · 프롬프트 설계</dd>
+                </div>
+              </dl>
+              <div class="project-links">
+                <a class="external" href="https://github.com/Hackathon-AIM/health-conquer-submission">Conquer Health 코드<span class="arrow" aria-hidden="true"></span></a>
+              </div>
             </div>
           </details>
           <details class="disclosure work">
             <summary><span class="work-title">유니온</span><span class="work-context">dku-union</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="detail-content">
-              <p>대학생들이 하나의 앱에서 다양한 미니앱을 이용할 수 있는 캠퍼스 플랫폼입니다. 개발자·학생회·동아리가 React 기반 미니앱을 제작해 배포할 수 있으며, Next.js 기반 관리자 대시보드 개발을 담당했습니다.</p>
-              <a class="external" href="https://github.com/dku-union">유니온 프로젝트<span class="arrow" aria-hidden="true"></span></a>
+              <p>대학생이 하나의 앱에서 다양한 캠퍼스 미니앱을 이용하는 플랫폼입니다. 개발자·학생회·동아리는 React 기반 미니앱을 제작하고, 대시보드를 통해 등록·심사·배포할 수 있습니다.</p>
+              <dl class="project-facts">
+                <div>
+                  <dt>담당</dt>
+                  <dd>Next.js 기반 관리자 대시보드의 프런트엔드 개발을 맡아 미니앱 심사와 서비스 운영에 필요한 관리 화면을 구현했습니다.</dd>
+                </div>
+                <div>
+                  <dt>운영 기능</dt>
+                  <dd>미니앱의 승인·반려와 사유 관리, 퍼블리셔·사용자 상태 관리, 카테고리 관리, 신고 처리와 운영 통계를 다루는 관리자 화면을 구현했습니다.</dd>
+                </div>
+                <div>
+                  <dt>연동 구조</dt>
+                  <dd>대시보드의 서버 경로를 통해 Spring Boot API와 연결하는 구조입니다. 인증·권한 가드를 적용하고, 백엔드의 운영 데이터를 관리자 화면에서 조회·처리하는 흐름을 구성했습니다.</dd>
+                </div>
+                <div>
+                  <dt>사용 기술</dt>
+                  <dd>Next.js · React · TypeScript · Tailwind CSS · Spring Boot API 연동</dd>
+                </div>
+              </dl>
+              <div class="project-links">
+                <a class="external" href="https://github.com/dku-union">유니온 프로젝트<span class="arrow" aria-hidden="true"></span></a>
+                <a class="external" href="https://github.com/dku-union/union-dashboard">대시보드 코드<span class="arrow" aria-hidden="true"></span></a>
+              </div>
             </div>
           </details>
           <details class="disclosure work">
             <summary><span class="work-title" lang="en">Mask Aligner</span><span class="work-context">dku-signal</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="detail-content">
-              <p>카메라로 마스크와 웨이퍼 기준 표식의 위치·각도를 측정하고, X/Y/θ 스테이지를 제어해 정렬하는 Mask Aligner 프로젝트입니다. YOLO·SAM2 기반 표식 인식 실험과 OpenCV 기반 정밀 측정·실장비 정렬을 구현했습니다.</p>
-              <a class="external" href="https://github.com/dku-signal/mask-aligner-vision">Mask Aligner 코드<span class="arrow" aria-hidden="true"></span></a>
+              <p>카메라로 마스크와 웨이퍼 기준 표식의 위치·각도를 측정해 노광 장비를 자동 정렬하는 캡스톤 팀 프로젝트입니다. 영상 인식·정밀 계측 결과를 실제 스테이지 제어와 연결했습니다.</p>
+              <dl class="project-facts">
+                <div>
+                  <dt>인식·계측</dt>
+                  <dd>YOLO로 표식 후보를 검출하고 SAM2로 해당 영역을 분할하는 인식 경로를 실험했습니다. 원본 영상의 사각형 경계와 십자 중심선을 이용해 중심 좌표·각도를 정밀 측정했습니다.</dd>
+                </div>
+                <div>
+                  <dt>제어 흐름</dt>
+                  <dd>카메라 좌표를 모터 명령으로 변환하고, 회전(θ) 보정 후 X/Y 위치를 반복 보정하는 흐름을 구성했습니다. Python 제어 앱에서 Arduino와 시리얼로 통신하고 좌표·상태·응답 기록을 확인합니다.</dd>
+                </div>
+                <div>
+                  <dt>검증·수상</dt>
+                  <dd>2026.10.12 OpenCV·서브픽셀 측정 기반 실장비 재시험에서 중심 간 거리를 124.98px에서 0.406px로 줄였습니다. 이 수치는 YOLO·SAM2 인식 실험과 별도인 실장비 실행 기록입니다. 캡스톤디자인(종합설계) 경진대회 은상을 수상했습니다.</dd>
+                </div>
+                <div>
+                  <dt>사용 기술</dt>
+                  <dd>Python · OpenCV · YOLO · SAM2 · Arduino · pySerial</dd>
+                </div>
+              </dl>
+              <div class="project-links">
+                <a class="external" href="https://github.com/dku-signal/mask-aligner-vision">Mask Aligner 코드<span class="arrow" aria-hidden="true"></span></a>
+              </div>
             </div>
           </details>
         </div>
