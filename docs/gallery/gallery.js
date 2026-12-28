@@ -1,81 +1,114 @@
 (() => {
   const modal = document.createElement('dialog');
-  if (!modal.showModal) return; // The cover links still open the original files.
-  const control = (id, label, d) => `<button type="button" class="${id}" aria-label="${label}" title="${label}">
-    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
+  if (!modal.showModal) return;
+  modal.id = 'project-viewer';
   modal.className = 'viewer';
-  modal.setAttribute('aria-labelledby','viewer-title');
+  modal.setAttribute('aria-labelledby', 'viewer-title');
   modal.innerHTML = `
-    <header>
-      <h3 id="viewer-title"></h3>
-      ${control('zoom','확대','M10 6v8M6 10h8M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')}
-      ${control('close','닫기','M6 6l12 12M18 6 6 18')}
+    <header class="viewer-header">
+      <div><p class="viewer-context"></p><h2 id="viewer-title"></h2></div>
+      <button class="viewer-close" type="button" aria-label="프로젝트 자세히 보기 닫기" autofocus>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
     </header>
-    <div class="viewer-stage" tabindex="0" role="group" aria-label="프로젝트 이미지"><img alt=""></div>
-    <footer>
-      <p aria-live="polite"></p>
-      ${control('prev','이전 이미지','M15 5l-7 7 7 7')}
-      <output></output>
-      ${control('next','다음 이미지','M9 5l7 7-7 7')}
-    </footer>`;
+    <div class="viewer-scroll">
+      <figure class="viewer-gallery">
+        <div class="viewer-stage">
+          <button class="viewer-picture" type="button" aria-label="프로젝트 화면 확대"><img alt="" decoding="async"></button>
+          <p class="viewer-error" hidden>화면을 불러오지 못했습니다. <a target="_blank" rel="noopener">원본 이미지 열기</a></p>
+        </div>
+        <figcaption class="viewer-gallery-footer">
+          <p class="viewer-caption" aria-live="polite"></p>
+          <div class="viewer-controls" role="group" aria-label="프로젝트 화면 보기">
+            <button class="viewer-zoom" type="button" aria-pressed="false">화면 확대</button>
+            <div class="viewer-pagination"><button class="viewer-prev" type="button" aria-label="이전 화면">이전</button><output class="viewer-count"></output><button class="viewer-next" type="button" aria-label="다음 화면">다음</button></div>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="viewer-details" role="region" aria-label="프로젝트 소개와 구현 내용"></div>
+    </div>`;
   document.body.append(modal);
   const get = selector => modal.querySelector(selector);
-  const stage = get('.viewer-stage'), image = get('img'), zoom = get('.zoom');
-  let items, current, start;
-  function setZoom(enabled, x = .5, y = .5) {
-    stage.classList.toggle('zoomed',enabled);
-    zoom.title = enabled ? '축소' : '확대';
-    zoom.setAttribute('aria-label', zoom.title);
-    get('.zoom path').setAttribute('d', (enabled ? '' : 'M10 6v8')+'M6 10h8M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0');
-    stage.style.setProperty('--natural',image.naturalWidth+'px');
-    stage.scrollLeft = enabled ? stage.scrollWidth*x-stage.clientWidth/2 : 0;
-    stage.scrollTop = enabled ? stage.scrollHeight*y-stage.clientHeight/2 : 0;
+  const stage = get('.viewer-stage'), picture = get('.viewer-picture'), image = get('img');
+  const zoom = get('.viewer-zoom'), error = get('.viewer-error');
+  let items = [], current = 0, opener, start, suppressClick = false;
+  function setZoom(enabled) {
+    stage.style.setProperty('--zoom-width', Math.max(image.naturalWidth, stage.clientWidth * 1.6) + 'px');
+    stage.classList.toggle('is-zoomed', enabled);
+    zoom.setAttribute('aria-pressed', String(enabled));
+    zoom.textContent = enabled ? '전체 화면 맞춤' : '화면 확대';
+    picture.setAttribute('aria-label', enabled ? '프로젝트 화면 축소' : '프로젝트 화면 확대');
+    stage.scrollLeft = stage.scrollTop = 0;
   }
   function display(index) {
-    current = (index+items.length)%items.length;
+    current = (index + items.length) % items.length;
     setZoom(false);
     const item = items[current];
-    image.alt = item.dataset.caption;
+    picture.hidden = false;
+    error.hidden = true;
+    zoom.disabled = false;
+    image.alt = item.dataset.caption || '프로젝트 화면';
     image.src = item.href;
-    get('p').textContent = item.dataset.caption;
-    get('output').value = (current+1)+' / '+items.length;
-    for (const el of modal.querySelectorAll('.next,.prev,output')) el.hidden = items.length === 1;
+    error.querySelector('a').href = item.href;
+    get('.viewer-caption').textContent = image.alt;
+    get('.viewer-count').value = `${current + 1} / ${items.length}`;
+    get('.viewer-pagination').hidden = items.length < 2;
   }
-  document.querySelectorAll('.work-row .cover').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  document.querySelectorAll('.work-row').forEach(row => {
+    const summary = row.querySelector('summary');
+    const captures = row.querySelector('.captures');
+    if (!summary || !captures) return;
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.setAttribute('aria-controls', modal.id);
+    summary.addEventListener('click', event => {
       event.preventDefault();
-      items = [...link.parentElement.querySelectorAll('a')];
-      get('h3').textContent = link.closest('.work-row').querySelector('.work-title').textContent;
+      opener = summary;
+      items = [...captures.querySelectorAll('a')];
+      get('#viewer-title').textContent = row.querySelector('.work-title').textContent;
+      const kind = captures.querySelector('.cover-label').textContent.trim().replace(/ · \d+장$/, '');
+      get('.viewer-context').textContent = `${row.querySelector('.work-context').textContent} · ${kind}`;
+      get('.viewer-details').replaceChildren(...[...row.querySelector('.detail-content').children]
+        .filter(child => !child.classList.contains('captures')).map(child => child.cloneNode(true)));
       display(0);
       modal.showModal();
-      get('.close').focus({preventScroll:true});
+      get('.viewer-scroll').scrollTop = 0;
+      get('.viewer-close').focus({preventScroll: true});
     });
   });
-  get('.close').onclick = () => modal.close();
-  get('.prev').onclick = () => display(current-1);
-  get('.next').onclick = () => display(current+1);
-  modal.onclick = event => { if (event.target === modal) modal.close(); };
-  zoom.onclick = () => setZoom(!stage.classList.contains('zoomed'));
-  stage.onclick = event => {
-    const rect = image.getBoundingClientRect();
-    setZoom(!stage.classList.contains('zoomed'),(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
+  get('.viewer-close').onclick = () => modal.close();
+  modal.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+  get('.viewer-prev').onclick = () => display(current - 1);
+  get('.viewer-next').onclick = () => display(current + 1);
+  zoom.onclick = () => setZoom(!stage.classList.contains('is-zoomed'));
+  picture.onclick = () => {
+    if (!suppressClick) setZoom(!stage.classList.contains('is-zoomed'));
+    suppressClick = false;
   };
-  modal.onkeydown = event => {
-    if (stage.classList.contains('zoomed') || items.length === 1) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+  image.addEventListener('error', () => {
+    picture.hidden = true;
+    error.hidden = false;
+    zoom.disabled = true;
+  });
+  modal.addEventListener('keydown', event => {
+    if (stage.classList.contains('is-zoomed') || items.length < 2 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      display(current+(event.key === 'ArrowRight'?1:-1));
+      display(current + (event.key === 'ArrowRight' ? 1 : -1));
     }
-  };
-  stage.addEventListener('touchstart', e => {
-    start = e.touches.length === 1 && !stage.classList.contains('zoomed') ? e.touches[0] : null;
-  },{passive:true});
-  stage.addEventListener('touchend', e => {
-    if (!start || items.length === 1) return;
-    const dx = e.changedTouches[0].clientX-start.clientX;
-    const dy = e.changedTouches[0].clientY-start.clientY;
+  });
+  stage.addEventListener('touchstart', event => {
+    suppressClick = false;
+    start = event.touches.length === 1 && !stage.classList.contains('is-zoomed') ? event.touches[0] : null;
+  }, {passive: true});
+  stage.addEventListener('touchend', event => {
+    if (!start || items.length < 2) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4) display(current+(dx<0?1:-1));
-  },{passive:true});
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      suppressClick = true;
+      display(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive: true});
 })();
