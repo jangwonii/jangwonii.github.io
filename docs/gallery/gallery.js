@@ -4,26 +4,32 @@
   modal.id = 'project-viewer';
   modal.className = 'viewer';
   modal.setAttribute('aria-labelledby', 'viewer-title');
+  const icon = d => `<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   modal.innerHTML = `
     <header class="viewer-header">
-      <div><p class="viewer-context"></p><h2 id="viewer-title"></h2></div>
+      <div><h2 id="viewer-title"></h2><p class="viewer-context"></p></div>
       <button class="viewer-close" type="button" aria-label="프로젝트 자세히 보기 닫기" autofocus>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </header>
     <div class="viewer-scroll">
+      <p class="viewer-intro"></p>
       <figure class="viewer-gallery">
+        <figcaption>
+          <p class="viewer-caption" aria-live="polite"></p>
+          <div class="viewer-controls">
+            <div class="viewer-pagination">
+              <button class="viewer-prev" type="button" aria-label="이전 화면">${icon('M15 5l-7 7 7 7')}</button>
+              <output class="viewer-count"></output>
+              <button class="viewer-next" type="button" aria-label="다음 화면">${icon('M9 5l7 7-7 7')}</button>
+            </div>
+            <button class="viewer-zoom" type="button" aria-label="화면 확대"></button>
+          </div>
+        </figcaption>
         <div class="viewer-stage">
           <button class="viewer-picture" type="button" aria-label="프로젝트 화면 확대"><img alt="" decoding="async"></button>
           <p class="viewer-error" hidden>화면을 불러오지 못했습니다. <a target="_blank" rel="noopener">원본 이미지 열기</a></p>
         </div>
-        <figcaption class="viewer-gallery-footer">
-          <p class="viewer-caption" aria-live="polite"></p>
-          <div class="viewer-controls" role="group" aria-label="프로젝트 화면 보기">
-            <button class="viewer-zoom" type="button" aria-pressed="false">화면 확대</button>
-            <div class="viewer-pagination"><button class="viewer-prev" type="button" aria-label="이전 화면">이전</button><output class="viewer-count"></output><button class="viewer-next" type="button" aria-label="다음 화면">다음</button></div>
-          </div>
-        </figcaption>
       </figure>
       <div class="viewer-details" role="region" aria-label="프로젝트 소개와 구현 내용"></div>
     </div>`;
@@ -32,13 +38,24 @@
   const stage = get('.viewer-stage'), picture = get('.viewer-picture'), image = get('img');
   const zoom = get('.viewer-zoom'), error = get('.viewer-error');
   let items = [], current = 0, opener, start, suppressClick = false;
-  function setZoom(enabled) {
-    stage.style.setProperty('--zoom-width', Math.max(image.naturalWidth, stage.clientWidth * 1.6) + 'px');
+  function setZoom(enabled, x = .5, y = .5) {
+    const label = enabled ? '화면 축소' : '화면 확대';
+    zoom.setAttribute('aria-label', label);
+    zoom.title = label;
+    zoom.innerHTML = icon('M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M6 10h8' + (enabled ? '' : 'M10 6v8'));
+    picture.setAttribute('aria-label', '프로젝트 ' + label);
     stage.classList.toggle('is-zoomed', enabled);
-    zoom.setAttribute('aria-pressed', String(enabled));
-    zoom.textContent = enabled ? '전체 화면 맞춤' : '화면 확대';
-    picture.setAttribute('aria-label', enabled ? '프로젝트 화면 축소' : '프로젝트 화면 확대');
-    stage.scrollLeft = stage.scrollTop = 0;
+    stage.scrollLeft = enabled ? stage.scrollWidth * x - stage.clientWidth / 2 : 0;
+    stage.scrollTop = enabled ? stage.scrollHeight * y - stage.clientHeight / 2 : 0;
+  }
+  // The app screenshots are strips of four equally spaced 390 × 844 panels.
+  function pages(link) {
+    const { panels, caption } = link.dataset;
+    if (!panels) return [{ href: link.href, caption }];
+    const labels = panels.split('|');
+    return labels.map((caption, i) => ({
+      href: link.href, caption, position: i * 100 / (labels.length - 1)
+    }));
   }
   function display(index) {
     current = (index + items.length) % items.length;
@@ -47,7 +64,8 @@
     picture.hidden = false;
     error.hidden = true;
     zoom.disabled = false;
-    image.alt = item.dataset.caption || '프로젝트 화면';
+    image.alt = item.caption;
+    image.style.objectPosition = `${item.position ?? 50}% center`;
     image.src = item.href;
     error.querySelector('a').href = item.href;
     get('.viewer-caption').textContent = image.alt;
@@ -63,12 +81,14 @@
     summary.addEventListener('click', event => {
       event.preventDefault();
       opener = summary;
-      items = [...captures.querySelectorAll('a')];
+      items = [...captures.querySelectorAll('a')].flatMap(pages);
+      modal.classList.toggle('phone-gallery', items[0].position !== undefined);
+      get('.viewer-intro').textContent = row.querySelector('.project-overview').textContent;
       get('#viewer-title').textContent = row.querySelector('.work-title').textContent;
       const kind = captures.querySelector('.cover-label').textContent.trim().replace(/ · \d+장$/, '');
       get('.viewer-context').textContent = `${row.querySelector('.work-context').textContent} · ${kind}`;
       get('.viewer-details').replaceChildren(...[...row.querySelector('.detail-content').children]
-        .filter(child => !child.classList.contains('captures')).map(child => child.cloneNode(true)));
+        .filter(child => !child.matches('.captures, .project-overview')).map(child => child.cloneNode(true)));
       display(0);
       modal.showModal();
       get('.viewer-scroll').scrollTop = 0;
@@ -81,9 +101,11 @@
   get('.viewer-prev').onclick = () => display(current - 1);
   get('.viewer-next').onclick = () => display(current + 1);
   zoom.onclick = () => setZoom(!stage.classList.contains('is-zoomed'));
-  picture.onclick = () => {
-    if (!suppressClick) setZoom(!stage.classList.contains('is-zoomed'));
-    suppressClick = false;
+  picture.onclick = event => {
+    if (suppressClick && event.detail) return;
+    const rect = image.getBoundingClientRect();
+    const point = event.detail ? [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height] : [];
+    setZoom(!stage.classList.contains('is-zoomed'), ...point);
   };
   image.addEventListener('error', () => {
     picture.hidden = true;
@@ -97,8 +119,8 @@
       display(current + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
+  stage.addEventListener('pointerdown', () => { suppressClick = false; });
   stage.addEventListener('touchstart', event => {
-    suppressClick = false;
     start = event.touches.length === 1 && !stage.classList.contains('is-zoomed') ? event.touches[0] : null;
   }, {passive: true});
   stage.addEventListener('touchend', event => {
