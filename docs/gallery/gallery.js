@@ -96,7 +96,7 @@
   sort.addEventListener('change', sortFolders);
   list.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    const folders = [...list.querySelectorAll('summary')];
+    const folders = [...list.querySelectorAll('.work-row:not([hidden]) summary')];
     const index = folders.indexOf(event.target);
     if (index < 0) return;
     const columns = list.dataset.view === 'grid'
@@ -133,7 +133,6 @@
       get('.viewer-close').focus({preventScroll: true});
     });
   });
-  document.querySelector('.folder-count').textContent = `폴더 ${rows.length}개`;
   sortFolders();
   changeView('grid');
   tools.hidden = false;
