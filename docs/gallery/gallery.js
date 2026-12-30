@@ -7,14 +7,15 @@
   const icon = d => `<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   modal.innerHTML = `
     <header class="viewer-header">
+      <svg class="viewer-folder" viewBox="0 0 24 24" aria-hidden="true"><use href="#directory"/></svg>
       <div><h2 id="viewer-title"></h2><p class="viewer-context"></p></div>
-      <nav class="viewer-index" aria-label="프로젝트 목차"></nav>
+      <a class="viewer-repo" hidden><svg width="17" height="17" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       <button class="viewer-close" type="button" aria-label="프로젝트 자세히 보기 닫기" autofocus>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </header>
     <div class="viewer-scroll">
-      <div class="viewer-intro" tabindex="-1"></div>
+      <div class="viewer-intro"></div>
       <figure class="viewer-gallery">
         <figcaption>
           <p class="viewer-caption" aria-live="polite"></p>
@@ -38,39 +39,40 @@
   const get = selector => modal.querySelector(selector);
   const stage = get('.viewer-stage'), picture = get('.viewer-picture'), image = get('img');
   const zoom = get('.viewer-zoom'), error = get('.viewer-error');
-  const scroll = get('.viewer-scroll'), intro = get('.viewer-intro'), indexBar = get('.viewer-index');
-  let sections = [];
-  function markSection() {
-    const top = scroll.getBoundingClientRect().top;
-    const atEnd = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2;
-    let active = 0;
-    sections.forEach((section, i) => {
-      if (atEnd || section.getBoundingClientRect().top <= top + 44) active = i;
-    });
-    Array.from(indexBar.children).forEach((button, i) => {
-      if (i === active) {
-        if (!button.hasAttribute('aria-current')) button.setAttribute('aria-current', 'location');
-      } else button.removeAttribute('aria-current');
-    });
+  const scroll = get('.viewer-scroll'), details = get('.viewer-details');
+  let previousTop = 0;
+
+  function showSummary(row) {
+    const content = row.querySelector('.detail-content').cloneNode(true);
+    get('#viewer-title').textContent = row.querySelector('.work-title').textContent;
+    get('.viewer-context').textContent = row.querySelector('.work-context').textContent;
+    get('.viewer-intro').replaceChildren(content.querySelector('.project-overview'));
+    const repo = content.querySelector('.project-links a');
+    const shortcut = get('.viewer-repo');
+    shortcut.hidden = !repo;
+    if (repo) {
+      shortcut.href = repo.href;
+      shortcut.title = repo.textContent;
+      repo.remove();
+    } else {
+      shortcut.removeAttribute('href');
+    }
+    const parts = [...content.querySelectorAll('.case-part, .project-links')];
+    for (const part of parts) {
+      if (part.matches('details')) part.name = 'viewer-topic';
+    }
+    details.replaceChildren(...parts);
   }
-  function buildIndex() {
-    sections = [intro, ...modal.querySelectorAll('.case-part h3')];
-    indexBar.replaceChildren(...sections.map((section, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = i ? section.textContent : '소개';
-      section.tabIndex = -1;
-      section.id = 'viewer-section-' + i;
-      button.setAttribute('aria-controls', section.id);
-      button.addEventListener('click', () => {
-        const offset = section.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
-        scroll.scrollTop = i ? scroll.scrollTop + offset - 24 : 0;
-        section.focus({preventScroll: true});
-      });
-      return button;
-    }));
-  }
-  scroll.addEventListener('scroll', markSection);
+
+  details.addEventListener('toggle', event => {
+    const part = event.target;
+    if (!part.open || !modal.open) return;
+    const panel = scroll.getBoundingClientRect();
+    const rect = part.getBoundingClientRect();
+    if (rect.bottom > panel.bottom || rect.top < panel.top) {
+      scroll.scrollTop += rect.top - panel.top - 12;
+    }
+  }, true);
   let items = [], current = 0, opener, start, suppressClick = false;
   function setZoom(enabled, x = .5, y = .5) {
     const label = enabled ? '화면 축소' : '화면 확대';
@@ -78,14 +80,19 @@
     zoom.title = label;
     zoom.innerHTML = icon('M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M6 10h8' + (enabled ? '' : 'M10 6v8'));
     picture.setAttribute('aria-label', '프로젝트 ' + label);
-    stage.classList.toggle('is-zoomed', enabled);
+    if (enabled !== modal.classList.contains('is-zoomed')) {
+      if (enabled) previousTop = scroll.scrollTop;
+      modal.classList.toggle('portrait-zoom', enabled && image.naturalHeight > image.naturalWidth);
+      modal.classList.toggle('is-zoomed', enabled);
+      scroll.scrollTop = enabled ? 0 : previousTop;
+    }
     stage.scrollLeft = enabled ? stage.scrollWidth * x - stage.clientWidth / 2 : 0;
     stage.scrollTop = enabled ? stage.scrollHeight * y - stage.clientHeight / 2 : 0;
   }
   // The app screenshots are strips of four equally spaced 390 × 844 panels.
   function pages(link) {
-    const { panels, caption } = link.dataset;
-    if (!panels) return [{ href: link.href, caption }];
+    const { panels, caption, label } = link.dataset;
+    if (!panels) return [{ href: link.href, caption, label }];
     const labels = panels.split('|');
     return labels.map((caption, i) => ({
       href: link.href, caption, position: i * 100 / (labels.length - 1)
@@ -102,7 +109,7 @@
     image.style.objectPosition = `${item.position ?? 50}% center`;
     image.src = item.href;
     error.querySelector('a').href = item.href;
-    get('.viewer-caption').textContent = image.alt;
+    get('.viewer-caption').textContent = item.label || item.caption;
     get('.viewer-count').value = `${current + 1} / ${items.length}`;
     get('.viewer-pagination').hidden = items.length < 2;
   }
@@ -130,7 +137,7 @@
   sort.addEventListener('change', sortFolders);
   list.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    const folders = [...list.querySelectorAll('.work-row:not([hidden]) summary')];
+    const folders = [...list.querySelectorAll('.work-row:not([hidden]) .work > summary')];
     const index = folders.indexOf(event.target);
     if (index < 0) return;
     const columns = list.dataset.view === 'grid'
@@ -155,18 +162,10 @@
       opener = summary;
       items = [...captures.querySelectorAll('a')].flatMap(pages);
       modal.classList.toggle('phone-gallery', items[0].position !== undefined);
-      const overview = row.querySelector('.project-overview').cloneNode(true);
-      intro.replaceChildren(...overview.childNodes);
-      get('#viewer-title').textContent = row.querySelector('.work-title').textContent;
-      const kind = captures.querySelector('.cover-label').textContent.trim().replace(/ · \d+장$/, '');
-      get('.viewer-context').textContent = `${row.querySelector('.work-context').textContent} · ${kind}`;
-      get('.viewer-details').replaceChildren(...[...row.querySelector('.detail-content').children]
-        .filter(child => !child.matches('.captures, .project-overview')).map(child => child.cloneNode(true)));
-      buildIndex();
+      showSummary(row);
       display(0);
       modal.showModal();
       scroll.scrollTop = 0;
-      markSection();
       get('.viewer-close').focus({preventScroll: true});
     });
   });
@@ -175,6 +174,7 @@
   tools.hidden = false;
   get('.viewer-close').onclick = () => modal.close();
   modal.addEventListener('close', () => {
+    setZoom(false);
     image.removeAttribute('src');
     opener?.focus({preventScroll: true});
   });
@@ -193,8 +193,14 @@
     error.hidden = false;
     zoom.disabled = true;
   });
+  modal.addEventListener('cancel', event => {
+    if (modal.classList.contains('is-zoomed')) {
+      event.preventDefault();
+      setZoom(false);
+    }
+  });
   modal.addEventListener('keydown', event => {
-    if (stage.classList.contains('is-zoomed') || items.length < 2 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (modal.classList.contains('is-zoomed') || items.length < 2 || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       display(current + (event.key === 'ArrowRight' ? 1 : -1));
@@ -202,7 +208,7 @@
   });
   stage.addEventListener('pointerdown', () => { suppressClick = false; });
   stage.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !stage.classList.contains('is-zoomed') ? event.touches[0] : null;
+    start = event.touches.length === 1 && !modal.classList.contains('is-zoomed') ? event.touches[0] : null;
   }, {passive: true});
   stage.addEventListener('touchend', event => {
     if (!start || items.length < 2) return;

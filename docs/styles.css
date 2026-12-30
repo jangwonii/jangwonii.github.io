@@ -28,7 +28,7 @@
 
 .disclosure { border-top: 1px solid var(--rule); }
 
-.disclosure summary {
+.disclosure > summary {
   display: grid;
   align-items: center;
   min-height: 55px;
@@ -38,7 +38,7 @@
   cursor: pointer;
 }
 
-.disclosure summary::-webkit-details-marker { display: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
 
 .detail-content {
   display: grid;
@@ -62,7 +62,7 @@
 
 
 
-.work summary { grid-template-columns: minmax(0, 1fr) minmax(98px, .42fr) auto; }
+.work > summary { grid-template-columns: minmax(0, 1fr) minmax(98px, .42fr) auto; }
 
 .work-title {
   font-size: clamp(17px, 2.15vw, 22px);

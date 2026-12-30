@@ -6,9 +6,9 @@
   <meta name="description" content="영상 AI와 AI 에이전트를 개발하는 이장원의 포트폴리오">
   <meta name="theme-color" content="#e1eeff">
   <title>이장원 · AI 엔지니어</title>
-  <link rel="stylesheet" href="./styles.css?v=case-1">
-  <link rel="stylesheet" href="./gallery/gallery.css?v=case-1">
-  <script src="./gallery/gallery.js?v=case-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=preview-1">
+  <link rel="stylesheet" href="./gallery/gallery.css?v=preview-1">
+  <script src="./gallery/gallery.js?v=preview-1" defer></script>
   <script src="./explorer.js?v=finder-1" defer></script>
 </head>
 <body>
@@ -101,7 +101,7 @@
                   </span>
                   <span class="work-title" lang="en">Bull &amp; Bear</span>
                   <span class="folder-subtitle">AI 투자 학습 서비스</span>
-                  <span class="work-context">AI Worker 설계 및 개발</span>
+                  <span class="work-context">불앤베어 팀</span>
                   <span class="work-brief">AI의 매수·매도 토론을 읽고 내 예측을 실제 주가와 비교하는 투자 학습 서비스</span>
                   <span class="work-more" aria-hidden="true">자세히 보기</span>
                 </summary>
@@ -115,44 +115,50 @@
                     <a href="./gallery/screens-quiz.png" data-panels="타임머신 퀴즈|과거 주가로 예측|퀴즈 채점|판정 이후 주가" data-caption="타임머신 퀴즈에서 과거 시점의 주가를 보고 판단을 연습합니다." hidden></a>
                   </div>
                   <div class="project-overview">
-                    <p>같은 주가를 보고도 왜 한쪽은 사자고 하고, 다른 쪽은 팔자고 할까요? 불앤베어는 두 AI의 토론을 읽고 직접 투자 판단을 연습하는 모의투자 학습 서비스입니다.</p>
-                    <p class="project-role"><strong>담당</strong>종목 데이터를 수집하고 토론을 진행하는 Python 기반 AI 워커를 설계·개발했습니다.</p>
+                    <p>두 AI의 매수·매도 토론을 읽고 내 판단을 실제 주가와 비교하는 투자 학습 서비스</p>
+                    <div class="project-highlight">
+                      <strong>토론당 평균 비용 23% 절감</strong>
+                      <span>$0.3595 → $0.2767 · 동일한 종목 데이터 2건으로 비교</span>
+                    </div>
+                    <dl class="project-meta">
+                      <div><dt>담당</dt><dd>종목 데이터 수집과 AI 토론 엔진 설계·개발</dd></div>
+                      <div><dt>기술</dt><dd>Python&nbsp;· FastAPI&nbsp;· LangGraph&nbsp;· Claude&nbsp;· SSE</dd></div>
+                    </dl>
                   </div>
-                  <div class="case-part">
-                    <h3>토론 예시</h3>
+                  <details class="case-part">
+                    <summary><span>토론 예시</span><small>삼성전자 모의 투자</small></summary>
                     <div>
                       <h4>삼성전자 주가를 두고 갈린 해석</h4>
                       <p>2026년 11월 10일 시세를 기준으로 진행한 토론에서 매수 측은 삼성전자가 벌어들인 이익에 비해 주가가 낮다고 봤습니다. 매도 측은 앞으로 이익이 줄면 지금 가격도 싸다고 보기 어렵다고 반박했습니다. 사용자는 발언에 붙은 근거를 눌러 두 주장이 어떤 수치에서 출발했는지 확인합니다.</p>
                       <p>매수·보류·매도 중 하나를 고르고 확신도와 근거 두 개를 제출하면 AI 중재자의 판정이 공개됩니다. 3거래일과 7거래일 뒤에는 종목 수익률이 코스피를 얼마나 웃돌거나 밑돌았는지로 양쪽 판단을 채점합니다. 과거 사례를 푸는 타임머신 퀴즈에서는 바로 결과를 볼 수 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>기술 상세</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>기술 상세</span><small>AI 토론과 중재</small></summary>
                     <div>
-                      <h4>두 AI가 같은 자료를 보도록 기준일을 고정했습니다</h4>
+                      <h4>기준일별 데이터 고정</h4>
                       <p>시세·재무제표·공시·뉴스를 기준일별로 묶어 하나의 스냅샷을 만들었습니다. 종가에는 <code>PX.CLOSE</code>처럼 고유한 근거 ID를 붙여, 화면에서 발언에 인용된 수치와 원자료를 연결했습니다.</p>
                     </div>
                     <div>
-                      <h4>여섯 번의 발언과 중재를 분리했습니다</h4>
+                      <h4>두 AI의 3라운드 토론</h4>
                       <p>LangGraph로 매수·매도 AI가 입론, 반박, 최종변론을 한 번씩 맡도록 구성했습니다. 각 AI는 도구를 호출해 필요한 수치와 이전 발언을 읽고, 뉴스 요약만으로 부족할 때 본문을 요청합니다. 워커는 호출 내역을 기록하고 횟수를 제한합니다.</p>
                     </div>
                     <div>
-                      <h4>발언은 바로 보여주고 판정은 보관합니다</h4>
+                      <h4>실시간 발언과 판정 공개</h4>
                       <p>워커가 응답의 JSON 형식과 필수 항목을 확인하면 Spring 서버가 발언을 SSE로 브라우저에 전달합니다. 중재자의 판정은 서버에 저장했다가 사용자가 제출한 뒤 공개합니다. 형식 검사를 통과해도 해석에 오류가 있을 수 있어 인용 근거를 함께 보여줍니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>실험 결과</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>실험 결과</span><small>비용과 예측 적중률</small></summary>
                     <div>
-                      <h4>반복 입력을 캐시에 저장해 토론 비용을 낮췄습니다</h4>
+                      <h4>프롬프트 캐시 재사용</h4>
                       <p>여섯 요청 모두 공통 규칙과 스냅샷을 앞에 배치해 모델이 같은 입력을 캐시에서 재사용하도록 했습니다. 동일한 종목 스냅샷 2개로 전후를 비교했을 때 토론 한 건의 평균 비용은 <strong>$0.3595에서 $0.2767로 23.0% 감소</strong>했습니다. 별도 NAVER 토론 1회에서는 입력 토큰의 62.2%를 캐시에서 읽었습니다.</p>
                     </div>
                     <div>
                       <h4>토론이 예측에도 도움이 됐을까요?</h4>
                       <p>팀이 과거 데이터로 재구성한 토론 85건에서 7거래일 뒤 적중률은 47.1%였습니다. 매번 매도를 선택한 경우도 44.7%로 차이가 표본 오차 범위 안에 있었습니다. 이 실험만으로 토론이 예측력을 높였다고 결론 내리기는 어렵습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-stack"><h3>사용 기술</h3><p>Python · FastAPI · LangGraph · Claude · Tool Calling · SSE</p></div>
+                  </details>
                   <div class="project-links">
                     <a class="external" href="https://github.com/jangwonii/bull-and-bear">Bull &amp; Bear 코드<span class="arrow" aria-hidden="true"></span></a>
                     <a class="external" href="https://github.com/jangwonii/bull-and-bear/blob/develop/docs/examples/debate-samsung-20261112.md">삼성전자 토론 원문<span class="arrow" aria-hidden="true"></span></a>
@@ -179,46 +185,52 @@
                 </summary>
                 <div class="detail-content">
                   <div class="captures">
-                    <a href="./gallery/pose.svg" data-caption="낙상 전후의 관절 위치 변화를 표현한 개념도입니다. 실제 현장 영상과 추론 결과는 포함하지 않았습니다." class="cover" aria-label="산업안전 영상 AI 자세 분석 개념도 크게 보기, 총 1장">
+                    <a href="./gallery/pose.svg" data-label="낙상 전후의 관절 변화 · 개념도" data-caption="낙상 전후의 관절 위치 변화를 표현한 개념도입니다. 실제 현장 영상과 추론 결과는 포함하지 않았습니다." class="cover" aria-label="산업안전 영상 AI 자세 분석 개념도 크게 보기, 총 1장">
                       <img src="./gallery/pose.svg" alt="" width="400" height="226" loading="lazy" decoding="async">
                       <span class="cover-label">자세 분석 개념도<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
                     </a>
                   </div>
                   <div class="project-overview">
-                    <p>작업자가 바닥 가까이 몸을 낮췄을 때, 물건을 집는 중일까요, 넘어지는 중일까요? 산업 현장의 CCTV 영상에서 여러 작업자의 움직임을 분석해 정상 행동과 낙상, 폭행을 구분하는 프로젝트입니다.</p>
-                    <p class="project-role"><strong>담당</strong>학습 데이터 구축과 행동 인식 모델의 학습·평가, 실시간 CCTV 추론 환경 구성을 맡았습니다.</p>
+                    <p>CCTV로 여러 작업자의 움직임을 분석해 낙상과 폭행을 구분하는 영상 AI</p>
+                    <div class="project-highlight">
+                      <strong>작업자 자세 라벨링 자동화</strong>
+                      <span>영상 속 사람마다 관절 위치를 추정해 학습 데이터에 표시</span>
+                    </div>
+                    <dl class="project-meta">
+                      <div><dt>담당</dt><dd>행동 인식 모델 학습·평가와 실시간 추론 환경 구축</dd></div>
+                      <div><dt>기술</dt><dd>YOLO Pose&nbsp;· CVAT Serverless&nbsp;· 행동 인식</dd></div>
+                    </dl>
                   </div>
-                  <div class="case-part">
-                    <h3>분석 예시</h3>
+                  <details class="case-part">
+                    <summary><span>분석 예시</span><small>작업 자세와 낙상 구분</small></summary>
                     <div>
-                      <h4>한 장의 사진으로 구분하기 어려운 행동</h4>
+                      <h4>몸을 숙인 걸까요, 넘어진 걸까요?</h4>
                       <p>예를 들어 허리를 숙인 사람과 넘어지는 사람은 한순간 비슷한 자세로 보일 수 있습니다. 앞뒤 장면을 함께 보면 몸이 낮아지는 과정과 그 뒤에 다시 일어나는 동작을 비교할 수 있습니다.</p>
                       <p>여러 사람이 함께 찍히면 누구의 어깨와 무릎이 어디에 있는지 구분하는 일도 중요합니다. 이 프로젝트에서는 사람별 자세를 찾는 작업과 일정 시간 동안의 행동을 분류하는 작업을 나눠 진행했습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>기술 상세</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>기술 상세</span><small>자세 추정과 자동 라벨링</small></summary>
                     <div>
-                      <h4>영상에 사람별 관절 위치를 표시합니다</h4>
+                      <h4>사람별 관절 위치 추정</h4>
                       <p>YOLO Pose로 한 화면 안의 여러 작업자를 찾고, 각 사람의 어깨·팔꿈치·무릎 같은 관절 위치를 좌표로 추정했습니다. 이 좌표를 키포인트라고 합니다. 사람의 위치만 표시한 사각형보다 팔과 다리가 어느 방향으로 굽었는지 구체적으로 볼 수 있습니다.</p>
                     </div>
                     <div>
-                      <h4>반복되는 라벨링 작업을 자동화했습니다</h4>
+                      <h4>CVAT 자동 라벨링</h4>
                       <p>영상에 정답 정보를 표시하는 도구인 CVAT에 YOLO Pose를 연결했습니다. CVAT에서 자동 라벨링을 실행하면 서버에서 추론 함수를 호출해 각 작업자의 자세를 미리 표시합니다. 작업자는 관절점을 처음부터 하나씩 찍는 대신 모델이 제안한 위치를 기준으로 검토할 수 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>평가와 추론</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>평가와 추론</span><small>현장 영상 재학습</small></summary>
                     <div>
-                      <h4>현장 영상을 다시 학습에 반영했습니다</h4>
+                      <h4>현장 영상으로 재학습</h4>
                       <p>영상 구간을 정상·낙상·폭행으로 분류하도록 행동 인식 모델을 학습하고 평가했습니다. 이후 실제 현장에서 확보한 영상을 학습 데이터에 반영해 재학습했습니다. 예를 들어 관절을 정확히 찾은 장면이라도, 몸을 숙이는 동작을 낙상으로 분류했다면 행동 인식 단계에서는 오탐입니다.</p>
                     </div>
                     <div>
-                      <h4>CCTV 입력부터 추론까지 연결했습니다</h4>
+                      <h4>실시간 영상 입력</h4>
                       <p>저장된 영상으로 학습한 모델을 연속으로 들어오는 CCTV 영상에 적용할 수 있도록 실행 환경을 구성했습니다. 영상 입력을 받아 모델이 동작하는 조건을 점검했습니다. 위 그림은 자세 변화를 설명하기 위한 예시이며, 실제 현장 영상과 모델 출력은 공개하지 않았습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-stack"><h3>사용 기술</h3><p>YOLO Pose · CVAT Serverless · 다중 인물 자세 추정 · 행동 인식 · 실시간 영상 추론</p></div>
+                  </details>
                 </div>
 
               </details>
@@ -240,51 +252,58 @@
                 </summary>
                 <div class="detail-content">
                   <div class="captures">
-                    <a href="./gallery/health.svg" data-caption="공식 정보가 필요한 질문만 외부 도구로 조회하고, 답변에 문제가 감지되면 수정합니다." class="cover" aria-label="Conquer Health 실행 구조·수상 크게 보기, 총 2장">
+                    <a href="./gallery/health.svg" data-label="의료 질문 처리 흐름" data-caption="공식 정보가 필요한 질문만 외부 도구로 조회하고, 답변에 문제가 감지되면 수정합니다." class="cover" aria-label="Conquer Health 실행 구조·수상 크게 보기, 총 2장">
                       <img src="./gallery/health.svg" alt="" width="400" height="226" loading="lazy" decoding="async">
                       <span class="cover-label">실행 구조·수상 · 2장<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
                     </a>
-                    <a href="./awards/conquer-health-benchmark.png?v=scan" data-caption="HealthBench 기반 평가에서 최고점을 기록한 AIM 팀의 벤치마크상입니다." hidden></a>
+                    <a href="./awards/conquer-health-benchmark.png?v=scan" data-label="AIM 팀 벤치마크상" data-caption="HealthBench 기반 평가에서 최고점을 기록한 AIM 팀의 벤치마크상입니다." hidden></a>
                   </div>
                   <div class="project-overview">
-                    <p>의료 질문에 여러 요청이 섞이면 AI가 일부만 답하거나, 자료를 찾는 동안 시간이 다 지나가기도 합니다. 루닛 해커톤에서 AIM 팀은 주어진 모델이 제한 시간 안에 질문을 빠짐없이 다루도록 답변 과정을 설계했습니다.</p>
-                    <p class="project-role"><strong>담당</strong>언어 모델과 외부 조회 도구를 연동하고, 실패 사례를 분석해 질문별 검색 기준과 답변 지침을 조정했습니다.</p>
+                    <p>의료 질문에 따라 공식 자료를 찾아보고, 답변의 누락을 점검하는 대화형 AI</p>
+                    <div class="project-highlight">
+                      <strong>루닛 벤치마크상</strong>
+                      <span>AIM 팀 · HealthBench 기반 대회 평가 최고점</span>
+                    </div>
+                    <dl class="project-meta">
+                      <div><dt>담당</dt><dd>언어 모델과 MCP 도구 연동, 검색 기준과 답변 지침 개선</dd></div>
+                      <div><dt>기술</dt><dd>Python&nbsp;· FastAPI&nbsp;· Lunit L2-preview&nbsp;· MCP&nbsp;· RAG</dd></div>
+                    </dl>
                   </div>
-                  <div class="case-part">
-                    <h3>질문 예시</h3>
+                  <details class="case-part">
+                    <summary><span>질문 예시</span><small>약의 원리와 허가 정보</small></summary>
                     <div>
-                      <h4>같은 약에 관한 질문도 답을 찾는 곳이 다릅니다</h4>
+                      <h4>같은 약, 서로 다른 질문</h4>
+                      <p>루닛 해커톤에서 AIM 팀은 모델이 제한 시간 안에 질문의 각 요청에 빠짐없이 답하도록 응답 과정을 설계했습니다.</p>
                       <p>“이 약은 어떤 원리로 작용하나요?”처럼 일반적인 설명을 요청하면 모델이 대화 내용을 바탕으로 직접 답합니다. 반면 “국내에서 어떤 질환에 사용하도록 허가됐나요?”에는 공식 허가 정보가 필요합니다.</p>
                       <p>공식 자료가 필요할 때만 외부 도구를 연결하는 통신 규약인 MCP를 통해 자료를 조회합니다. 이렇게 하면 일반 질문에서는 검색에 쓰일 시간을 답변 작성에 쓸 수 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>기술 상세</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>기술 상세</span><small>선택적 검색과 답변 복구</small></summary>
                     <div>
-                      <h4>직접 답변을 기준으로 실패 사례를 분류했습니다</h4>
+                      <h4>직접 답변의 실패 사례</h4>
                       <p>먼저 대화 이력을 루닛의 L2-preview에 전달해 바로 답하게 했습니다. 여러 질문 중 일부만 답하거나 진료 권유로 답이 끝난 사례를 살펴보고, 마지막 질문의 각 요청을 다루고 판단에 꼭 필요한 추가 정보는 구체적으로 묻도록 프롬프트를 수정했습니다.</p>
                     </div>
                     <div>
-                      <h4>조회 대상이 분명한 질문만 도구로 보냅니다</h4>
+                      <h4>공식 자료가 필요한 질문</h4>
                       <p>약가·허가 사항·적응증·질병코드를 묻는 한국어 질문을 각각의 조회 도구에 연결했습니다. 후속 질문에서 “그 약”이 어떤 약인지 확정할 수 없거나 도구 호출이 실패하면 직접 답변 경로로 돌아갑니다.</p>
                     </div>
                     <div>
-                      <h4>답변이 중간에 끊겼을 때 복구합니다</h4>
+                      <h4>잘린 답변 복구</h4>
                       <p>팀은 남은 응답 시간에 따라 모델의 추론 단계를 조절했습니다. 추론에 출력 한도를 소진해 답변이 비거나 잘리면 긴 추론을 끄고 다시 요청합니다. 생성된 답변은 규칙으로 먼저 검사하고 문제가 감지된 경우에만 모델에 수정을 요청합니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>평가 결과</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>평가 결과</span><small>반복 평가와 수상</small></summary>
                     <div>
-                      <h4>같은 설정에서도 점수가 달라졌습니다</h4>
+                      <h4>같은 조건에서의 점수 변동</h4>
                       <p>개발 중 같은 실행 경로를 세 번 평가했을 때 점수는 47.79점, 49.72점, 50.03점이었습니다. 설정을 유지해도 2.24점의 차이가 생겼습니다. 작은 점수 변화만으로 개선 여부를 판단하기 어려워, 답변에서 빠진 요청과 중간에 끊긴 응답도 함께 분석했습니다.</p>
                     </div>
                     <div>
                       <h4>HealthBench 기반 평가 최고점</h4>
                       <p>AIM 팀이 대회 의료 대화 벤치마크에서 최고점을 기록해 <strong>루닛 벤치마크상</strong>을 받았습니다. 위 점수 범위는 개발 중 반복 평가 기록이며, 공식 상장에는 수상 결과만 기재돼 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-stack"><h3>사용 기술</h3><p>Python · FastAPI · Lunit L2-preview · MCP · 선택적 검색 증강 생성(RAG)</p></div>
+                  </details>
                   <div class="project-links">
                     <a class="external" href="https://github.com/Hackathon-AIM/health-conquer-submission">Conquer Health 코드<span class="arrow" aria-hidden="true"></span></a>
                     <a class="external" href="https://github.com/Hackathon-AIM/health-conquer-submission/blob/main/docs/experiment-retrospective.md">팀 실험 기록<span class="arrow" aria-hidden="true"></span></a>
@@ -310,51 +329,58 @@
                 </summary>
                 <div class="detail-content">
                   <div class="captures">
-                    <a href="./gallery/union.svg" data-caption="플랫폼 현황과 최근 심사 요청을 한눈에 확인합니다. 공개 코드를 바탕으로 예시 데이터를 사용해 재구성했습니다." class="cover" aria-label="유니온 재구성 화면 크게 보기, 총 2장">
+                    <a href="./gallery/union.svg" data-label="운영 대시보드 · 예시 데이터로 재구성" data-caption="플랫폼 현황과 최근 심사 요청을 한눈에 확인합니다. 공개 코드를 바탕으로 예시 데이터를 사용해 재구성했습니다." class="cover" aria-label="유니온 재구성 화면 크게 보기, 총 2장">
                       <img src="./gallery/union.svg" alt="" width="400" height="226" loading="lazy" decoding="async">
                       <span class="cover-label">재구성 화면 · 2장<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
                     </a>
-                    <a href="./gallery/review.svg" data-caption="미니앱의 제출 버전과 심사 상태를 확인하는 과정을 예시 데이터로 재구성했습니다." hidden></a>
+                    <a href="./gallery/review.svg" data-label="미니앱 심사 · 예시 데이터로 재구성" data-caption="미니앱의 제출 버전과 심사 상태를 확인하는 과정을 예시 데이터로 재구성했습니다." hidden></a>
                   </div>
                   <div class="project-overview">
-                    <p>유니온은 학생회와 동아리가 만든 작은 웹 서비스들을 한곳에 모은 캠퍼스 앱입니다. 운영자는 관리자 화면에서 각각의 서비스인 ‘미니앱’을 심사하고 배포 후 들어오는 신고를 처리합니다.</p>
-                    <p class="project-role"><strong>담당</strong>Next.js 관리자 대시보드의 심사·계정·신고·통계 화면을 개발하고 운영 API를 연결했습니다.</p>
+                    <p>학생회와 동아리가 만든 미니앱을 심사하고 운영하는 캠퍼스 플랫폼</p>
+                    <div class="project-highlight">
+                      <strong>버전별 QR 테스트</strong>
+                      <span>심사 중인 버전을 휴대폰에서 바로 실행해 확인</span>
+                    </div>
+                    <dl class="project-meta">
+                      <div><dt>담당</dt><dd>관리자 화면 개발과 심사·계정·신고·통계 API 연동</dd></div>
+                      <div><dt>기술</dt><dd>Next.js&nbsp;· React&nbsp;· TypeScript&nbsp;· Tailwind CSS&nbsp;· Spring Boot API</dd></div>
+                    </dl>
                   </div>
-                  <div class="case-part">
-                    <h3>심사 과정</h3>
+                  <details class="case-part">
+                    <summary><span>심사 과정</span><small>동아리 행사 신청 앱</small></summary>
                     <div>
                       <h4>동아리가 행사 신청 앱을 제출하면</h4>
+                      <p>유니온은 학생회와 동아리가 만든 작은 웹 서비스들을 한곳에 모은 캠퍼스 앱입니다. 각각의 서비스를 미니앱이라고 부릅니다.</p>
                       <p>예를 들어 동아리가 행사 신청용 미니앱을 제출하면, 관리자는 심사 목록에서 해당 버전을 열고 QR 코드를 스캔해 휴대폰으로 신청 과정을 직접 확인합니다.</p>
                       <p>신청 버튼이 동작하지 않으면 문제가 생긴 화면과 재현 방법을 반려 사유로 남길 수 있습니다. 제작자가 수정본을 다시 제출하면 이전 심사 이력과 대조합니다. 승인된 버전은 제작자가 배포할 수 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>기술 상세</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>기술 상세</span><small>버전 관리와 권한 검증</small></summary>
                     <div>
-                      <h4>테스트할 버전과 심사할 버전을 일치시켰습니다</h4>
+                      <h4>제출 버전과 테스트 링크 연결</h4>
                       <p>같은 미니앱에 여러 버전이 있을 수 있어 심사 상세 조회와 테스트 세션 발급에 모두 버전 ID를 사용했습니다. 다른 버전을 열면 현재 선택한 ID와 일치하는 테스트 링크만 QR 코드로 표시해 이전 버전의 링크가 남지 않게 했습니다.</p>
                     </div>
                     <div>
-                      <h4>처리 직전에 심사 상태를 다시 확인합니다</h4>
+                      <h4>중복 심사 방지</h4>
                       <p>관리자 두 명이 같은 심사 건을 열면 한쪽 화면의 정보가 오래될 수 있습니다. 화면에서는 심사 중인 버전만 처리할 수 있게 하고, Next.js 서버에서도 현재 상태를 다시 읽습니다. 이미 처리한 버전에 반려 요청이 오면 <code>409 Conflict</code>를 반환합니다.</p>
                     </div>
                     <div>
-                      <h4>브라우저와 운영 서버 사이에 검증 단계를 뒀습니다</h4>
+                      <h4>관리자 권한과 입력값 검증</h4>
                       <p>브라우저는 Next.js의 서버 경로로 결정을 전송합니다. 이 계층에서 관리자 세션과 입력값을 확인한 뒤 공통 API 클라이언트로 Spring Boot에 전달합니다. 반려 사유가 비어 있으면 전송을 막고, 성공하면 서버가 돌려준 심사 정보로 화면을 갱신합니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>배포 후 운영</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>배포 후 운영</span><small>신고 처리와 통계</small></summary>
                     <div>
-                      <h4>신고를 검토하고 계정 상태를 관리합니다</h4>
+                      <h4>신고 처리와 계정 관리</h4>
                       <p>관리자는 접수된 신고를 확인하고 처리할 수 있습니다. 미니앱을 만드는 퍼블리셔와 이용 학생의 계정은 별도 목록에서 조회하고, 필요할 때 계정 이용을 정지할 수 있습니다. 미니앱을 분류하는 카테고리도 관리합니다.</p>
                     </div>
                     <div>
-                      <h4>하루와 한 달 단위로 이용 현황을 봅니다</h4>
+                      <h4>일간·월간 이용자 수</h4>
                       <p>통계 화면에 하루 동안 이용한 사용자 수(DAU)와 한 달 동안 이용한 사용자 수(MAU)를 함께 표시했습니다. 운영자는 당일 이용 규모와 한 달간 서비스를 찾은 사용자 규모를 구분해 볼 수 있습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-stack"><h3>사용 기술</h3><p>Next.js · React · TypeScript · Tailwind CSS · Spring Boot API</p></div>
+                  </details>
                   <div class="project-links">
                     <a class="external" href="https://github.com/dku-union">유니온 프로젝트<span class="arrow" aria-hidden="true"></span></a>
                     <a class="external" href="https://github.com/dku-union/union-dashboard">대시보드 코드<span class="arrow" aria-hidden="true"></span></a>
@@ -381,44 +407,52 @@
                 </summary>
                 <div class="detail-content">
                   <div class="captures">
-                    <a href="./gallery/yolo-sam2-observation.png" data-caption="실제 카메라 영상에서 마스크와 웨이퍼의 기준점 위치와 각도 차이를 측정한 화면입니다." class="cover" aria-label="Mask Aligner 실험·시연 화면 크게 보기, 총 3장">
+                    <a href="./gallery/yolo-sam2-observation.png" data-label="카메라로 두 표식의 위치와 각도 측정" data-caption="실제 카메라 영상에서 마스크와 웨이퍼의 기준점 위치와 각도 차이를 측정한 화면입니다." class="cover" aria-label="Mask Aligner 실험·시연 화면 크게 보기, 총 3장">
                       <img src="./gallery/yolo-sam2-observation.png" alt="" width="400" height="226" loading="lazy" decoding="async">
                       <span class="cover-label">실험·시연 화면 · 3장<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
                     </a>
-                    <a href="./gallery/key-pipeline-stages.png" data-caption="표식 후보를 찾고 영역을 분할해 중심을 구하는 YOLO·SAM2 인식 실험입니다." hidden></a>
-                    <a href="./gallery/video-alignment-finish.jpg" data-caption="장비 시연 영상에서 회전과 X·Y 위치 보정을 마친 뒤 제어 앱에 정렬 완료가 표시된 장면입니다." hidden></a>
+                    <a href="./gallery/key-pipeline-stages.png" data-label="YOLO·SAM2 인식 실험" data-caption="표식 후보를 찾고 영역을 분할해 중심을 구하는 YOLO·SAM2 인식 실험입니다." hidden></a>
+                    <a href="./gallery/video-alignment-finish.jpg" data-label="정렬을 마친 제어 앱 화면" data-caption="장비 시연 영상에서 회전과 X·Y 위치 보정을 마친 뒤 제어 앱에 정렬 완료가 표시된 장면입니다." hidden></a>
                   </div>
                   <div class="project-overview">
-                    <p>반도체 회로를 빛으로 옮기는 노광 공정에서는 회로 도안이 담긴 마스크와 도안을 새길 웨이퍼가 정확히 겹쳐야 합니다. Mask Aligner는 카메라로 두 부품의 어긋남을 측정하고 모터로 위치와 각도를 맞추는 장비입니다.</p>
-                    <p class="project-role"><strong>담당</strong>이송 전 두 카메라로 각도를 측정하고, 웨이퍼 이송과 정밀 정렬 후 장비 복귀를 제어하는 소프트웨어를 개발했습니다.</p>
+                    <p>카메라로 마스크와 웨이퍼의 어긋남을 측정해 노광 장비를 자동 정렬하는 시스템</p>
+                    <div class="project-highlight">
+                      <strong>124.98&nbsp;px → 0.406&nbsp;px</strong>
+                      <span>OpenCV 실장비 재시험 1회 · 두 표식의 중심 거리</span>
+                    </div>
+                    <dl class="project-meta">
+                      <div><dt>담당</dt><dd>영상으로 표식의 각도 측정, 웨이퍼 이송과 장비 복귀 제어</dd></div>
+                      <div><dt>기술</dt><dd>Python&nbsp;· OpenCV&nbsp;· YOLO&nbsp;· SAM2&nbsp;· Arduino&nbsp;· pySerial</dd></div>
+                    </dl>
                   </div>
-                  <div class="case-part">
-                    <h3>정렬 원리</h3>
+                  <details class="case-part">
+                    <summary><span>정렬 원리</span><small>두 표식의 중심 맞추기</small></summary>
                     <div>
-                      <h4>두 표식의 중심을 맞추는 방법</h4>
+                      <h4>위치와 각도를 함께 맞추는 이유</h4>
+                      <p>노광 공정에서는 빛으로 회로 패턴을 옮기기 위해 도안이 담긴 마스크와 회로를 새길 웨이퍼를 정렬해야 합니다.</p>
                       <p>마스크에는 네 개의 사각형이, 웨이퍼에는 십자 모양의 표식이 있습니다. 사각형 네 개의 한가운데에 십자의 중심이 오도록 맞추는 것이 목표입니다. 중심이 겹쳐도 십자가 기울어져 있다면 회로 방향이 틀어집니다.</p>
                       <p>장비는 먼저 회전 각도(θ)를 보정하고, 새 영상을 촬영해 가로(X)와 세로(Y)로 얼마나 더 움직여야 하는지 계산합니다. 한 번 움직일 때마다 남은 차이를 다시 측정합니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>기술 상세</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>기술 상세</span><small>영상 계측과 모터 제어</small></summary>
                     <div>
-                      <h4>표식을 찾는 실험과 중심을 재는 작업을 나눴습니다</h4>
+                      <h4>표식 후보 검출과 영역 분할</h4>
                       <p>AI 인식 실험에서는 YOLO로 사각형 후보를 찾고 그 범위를 SAM2에 전달해 표식에 속하는 픽셀을 구분했습니다. 검출 상자의 중심은 경계가 조금만 달라져도 흔들리기 때문에, 정밀한 좌표는 원본 영상에서 다시 계산했습니다.</p>
                     </div>
                     <div>
-                      <h4>픽셀 사이에 있는 경계를 추정합니다</h4>
+                      <h4>서브픽셀 경계 측정</h4>
                       <p>사각형 테두리 주변의 밝기가 급격히 변하는 위치를 보간하고 직선을 맞춰 픽셀보다 작은 단위로 경계를 추정합니다. 네 사각형의 배치로 마스크 중심을, 십자의 가로·세로 중심선이 만나는 점으로 웨이퍼 중심을 구합니다.</p>
                     </div>
                     <div>
-                      <h4>모터가 멈추면 카메라로 다시 확인합니다</h4>
+                      <h4>카메라 피드백 제어</h4>
                       <p>Python 제어 앱이 영상 좌표를 장비 축에 맞춰 변환하고 Arduino에 시리얼 명령을 보냅니다. 보드의 완료 응답은 명령을 실행했다는 뜻입니다. 실제로 얼마나 움직였는지는 다음 영상에서 확인하고, 남은 오차에 따라 보정을 반복합니다.</p>
                     </div>
-                  </div>
-                  <div class="case-part">
-                    <h3>장비 시험</h3>
+                  </details>
+                  <details class="case-part">
+                    <summary><span>장비 시험</span><small>측정 결과와 한계</small></summary>
                     <div>
-                      <h4>두 중심 사이의 거리가 124.98&nbsp;px에서 0.406&nbsp;px로 줄었습니다</h4>
+                      <h4>정렬 전후의 중심 거리</h4>
                       <p>2026년 10월 12일 실장비 재시험에서 회전 명령 2회와 X·Y 이동 명령 7회를 실행했습니다. 23.47초 뒤 영상의 X 오차는 −0.356&nbsp;px, Y 오차는 −0.195&nbsp;px였습니다. 두 축의 오차로 계산한 거리가 <strong>0.406&nbsp;px</strong>입니다.</p>
                     </div>
                     <div>
@@ -426,11 +460,10 @@
                       <p>이 기록은 OpenCV와 서브픽셀 계측으로 장비를 구동한 한 차례의 결과입니다. YOLO·SAM2 실험은 모터를 움직이지 않고 인식만 확인했습니다. 픽셀을 실제 길이로 환산하는 교정과 이동 완료 후 각도 측정은 별도 검증 과제로 남았습니다.</p>
                     </div>
                     <div>
-                      <h4>정렬을 마친 뒤 다음 작업을 준비합니다</h4>
+                      <h4>정렬 후 장비 복귀</h4>
                       <p>이후 제어 코드에 회전 명령의 순서와 방향을 반대로 바꾸고 X·Y축을 복귀시키는 절차를 추가했습니다. 모의 보드로 명령 순서와 통신 실패 시 중단을 확인했습니다. 실제 장비의 복귀 각도는 아직 측정하지 않았습니다. 팀은 캡스톤디자인 경진대회에서 은상을 받았습니다.</p>
                     </div>
-                  </div>
-                  <div class="case-stack"><h3>사용 기술</h3><p>Python · OpenCV · YOLO · SAM2 · Arduino · pySerial</p></div>
+                  </details>
                   <div class="project-links">
                     <a class="external" href="https://github.com/dku-signal/mask-aligner-vision">Mask Aligner 코드<span class="arrow" aria-hidden="true"></span></a>
                     <a class="external" href="https://github.com/dku-signal/mask-aligner-vision/blob/main/docs/evidence/xy-theta-20261012.json">실장비 측정 기록<span class="arrow" aria-hidden="true"></span></a>
