@@ -58,27 +58,6 @@
   font-size: 16px;
 }
 
-.project-facts {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-}
-
-.project-facts > div {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-}
-
-.project-facts dt {
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.85;
-}
-
-.project-facts dd { margin: 0; }
-
 .project-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
 
@@ -296,7 +275,7 @@ main:not([data-directory="about"]):not([data-directory="search"]) .chapter-label
   .award-entry { column-gap: 12px; }
   .award-entry h3 { font-size: 16px; }
   .award-entry p { font-size: 13px; }
-  .project-facts > div,.repo-list a { grid-template-columns: minmax(0,1fr); }
+  .repo-list a { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 560px) {
   .sidebar nav { padding-inline: 8px; gap: 0; }

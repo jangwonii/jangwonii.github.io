@@ -8,12 +8,13 @@
   modal.innerHTML = `
     <header class="viewer-header">
       <div><h2 id="viewer-title"></h2><p class="viewer-context"></p></div>
+      <nav class="viewer-index" aria-label="프로젝트 목차"></nav>
       <button class="viewer-close" type="button" aria-label="프로젝트 자세히 보기 닫기" autofocus>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </header>
     <div class="viewer-scroll">
-      <p class="viewer-intro"></p>
+      <div class="viewer-intro" tabindex="-1"></div>
       <figure class="viewer-gallery">
         <figcaption>
           <p class="viewer-caption" aria-live="polite"></p>
@@ -37,6 +38,39 @@
   const get = selector => modal.querySelector(selector);
   const stage = get('.viewer-stage'), picture = get('.viewer-picture'), image = get('img');
   const zoom = get('.viewer-zoom'), error = get('.viewer-error');
+  const scroll = get('.viewer-scroll'), intro = get('.viewer-intro'), indexBar = get('.viewer-index');
+  let sections = [];
+  function markSection() {
+    const top = scroll.getBoundingClientRect().top;
+    const atEnd = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2;
+    let active = 0;
+    sections.forEach((section, i) => {
+      if (atEnd || section.getBoundingClientRect().top <= top + 44) active = i;
+    });
+    Array.from(indexBar.children).forEach((button, i) => {
+      if (i === active) {
+        if (!button.hasAttribute('aria-current')) button.setAttribute('aria-current', 'location');
+      } else button.removeAttribute('aria-current');
+    });
+  }
+  function buildIndex() {
+    sections = [intro, ...modal.querySelectorAll('.case-part h3')];
+    indexBar.replaceChildren(...sections.map((section, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = i ? section.textContent : '소개';
+      section.tabIndex = -1;
+      section.id = 'viewer-section-' + i;
+      button.setAttribute('aria-controls', section.id);
+      button.addEventListener('click', () => {
+        const offset = section.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+        scroll.scrollTop = i ? scroll.scrollTop + offset - 24 : 0;
+        section.focus({preventScroll: true});
+      });
+      return button;
+    }));
+  }
+  scroll.addEventListener('scroll', markSection);
   let items = [], current = 0, opener, start, suppressClick = false;
   function setZoom(enabled, x = .5, y = .5) {
     const label = enabled ? '화면 축소' : '화면 확대';
@@ -121,15 +155,18 @@
       opener = summary;
       items = [...captures.querySelectorAll('a')].flatMap(pages);
       modal.classList.toggle('phone-gallery', items[0].position !== undefined);
-      get('.viewer-intro').textContent = row.querySelector('.project-overview').textContent;
+      const overview = row.querySelector('.project-overview').cloneNode(true);
+      intro.replaceChildren(...overview.childNodes);
       get('#viewer-title').textContent = row.querySelector('.work-title').textContent;
       const kind = captures.querySelector('.cover-label').textContent.trim().replace(/ · \d+장$/, '');
       get('.viewer-context').textContent = `${row.querySelector('.work-context').textContent} · ${kind}`;
       get('.viewer-details').replaceChildren(...[...row.querySelector('.detail-content').children]
         .filter(child => !child.matches('.captures, .project-overview')).map(child => child.cloneNode(true)));
+      buildIndex();
       display(0);
       modal.showModal();
-      get('.viewer-scroll').scrollTop = 0;
+      scroll.scrollTop = 0;
+      markSection();
       get('.viewer-close').focus({preventScroll: true});
     });
   });
@@ -137,7 +174,10 @@
   changeView('grid');
   tools.hidden = false;
   get('.viewer-close').onclick = () => modal.close();
-  modal.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  modal.addEventListener('close', () => {
+    image.removeAttribute('src');
+    opener?.focus({preventScroll: true});
+  });
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
   get('.viewer-prev').onclick = () => display(current - 1);
   get('.viewer-next').onclick = () => display(current + 1);
