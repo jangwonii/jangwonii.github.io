@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124">
+  <defs>
+    <linearGradient id="tab" x2="0" y2="1">
+      <stop stop-color="#80d3ff"/>
+      <stop offset=".18" stop-color="#38a1ea"/>
+      <stop offset="1" stop-color="#167bc7"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 111V12Q3 2 13 2H55Q62 2 66 7L72 13Q75 16 81 16H147Q157 16 157 26V111Q157 121 147 121H13Q3 121 3 111Z" fill="url(#tab)" stroke="#1687d4" stroke-opacity=".62"/>
+  <path d="M4 12Q4 3 13 3H55Q61 3 65 8L71 14Q75 17 81 17H147Q156 17 156 26" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="1.5"/>
+</svg>

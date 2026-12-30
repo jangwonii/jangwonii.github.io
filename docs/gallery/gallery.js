@@ -72,10 +72,48 @@
     get('.viewer-count').value = `${current + 1} / ${items.length}`;
     get('.viewer-pagination').hidden = items.length < 2;
   }
-  document.querySelectorAll('.work-row').forEach(row => {
+  const list = document.querySelector('.work-list');
+  const rows = [...list.querySelectorAll('.work-row')];
+  const tools = document.querySelector('.folder-tools');
+  const views = tools.querySelectorAll('[data-view]');
+  const sort = tools.querySelector('select');
+  function changeView(mode) {
+    list.dataset.view = mode;
+    for (const button of views) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === mode));
+    }
+  }
+  for (const button of views) {
+    button.addEventListener('click', () => changeView(button.dataset.view));
+  }
+  function sortFolders() {
+    const name = row => row.querySelector('.work-title').textContent;
+    const ordered = sort.value === 'name'
+      ? [...rows].sort((a, b) => name(a).localeCompare(name(b), 'ko'))
+      : rows;
+    list.replaceChildren(...ordered);
+  }
+  sort.addEventListener('change', sortFolders);
+  list.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const folders = [...list.querySelectorAll('summary')];
+    const index = folders.indexOf(event.target);
+    if (index < 0) return;
+    const columns = list.dataset.view === 'grid'
+      ? getComputedStyle(list).gridTemplateColumns.split(' ').length : 1;
+    const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    folders[index + offset]?.focus();
+  });
+  rows.forEach(row => {
     const summary = row.querySelector('summary');
     const captures = row.querySelector('.captures');
     if (!summary || !captures) return;
+    const preview = captures.querySelector('img').cloneNode();
+    preview.removeAttribute('width');
+    preview.removeAttribute('height');
+    summary.querySelector('.folder-paper').append(preview);
     summary.setAttribute('aria-haspopup', 'dialog');
     summary.setAttribute('aria-controls', modal.id);
     summary.addEventListener('click', event => {
@@ -95,6 +133,10 @@
       get('.viewer-close').focus({preventScroll: true});
     });
   });
+  document.querySelector('.folder-count').textContent = `폴더 ${rows.length}개`;
+  sortFolders();
+  changeView('grid');
+  tools.hidden = false;
   get('.viewer-close').onclick = () => modal.close();
   modal.addEventListener('close', () => opener?.focus({preventScroll: true}));
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
