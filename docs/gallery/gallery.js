@@ -29,6 +29,7 @@
           </div>
         </figcaption>
         <div class="viewer-stage">
+          <video class="viewer-video" controls muted playsinline loop preload="none" hidden></video>
           <button class="viewer-picture" type="button" aria-label="프로젝트 화면 확대"><img alt="" decoding="async"></button>
           <p class="viewer-error" hidden>화면을 불러오지 못했습니다. <a target="_blank" rel="noopener">원본 이미지 열기</a></p>
         </div>
@@ -38,6 +39,7 @@
   document.body.append(modal);
   const get = selector => modal.querySelector(selector);
   const stage = get('.viewer-stage'), picture = get('.viewer-picture'), image = get('img');
+  const video = get('.viewer-video');
   const zoom = get('.viewer-zoom'), error = get('.viewer-error');
   const scroll = get('.viewer-scroll'), details = get('.viewer-details');
   let previousTop = 0;
@@ -82,7 +84,7 @@
     picture.setAttribute('aria-label', '프로젝트 ' + label);
     if (enabled !== modal.classList.contains('is-zoomed')) {
       if (enabled) previousTop = scroll.scrollTop;
-      modal.classList.toggle('portrait-zoom', enabled && image.naturalHeight > image.naturalWidth);
+      modal.classList.toggle('portrait-zoom', enabled && !picture.hidden && image.naturalHeight > image.naturalWidth);
       modal.classList.toggle('is-zoomed', enabled);
       scroll.scrollTop = enabled ? 0 : previousTop;
     }
@@ -92,22 +94,43 @@
   // The app screenshots are strips of four equally spaced 390 × 844 panels.
   function pages(link) {
     const { panels, caption, label } = link.dataset;
+    if (link.type === 'video/mp4') return [{ href: link.href, caption, label, poster: link.querySelector('img').src }];
     if (!panels) return [{ href: link.href, caption, label }];
     const labels = panels.split('|');
     return labels.map((caption, i) => ({
       href: link.href, caption, position: i * 100 / (labels.length - 1)
     }));
   }
+  function stopVideo() {
+    if (!video.hasAttribute('src')) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
   function display(index) {
     current = (index + items.length) % items.length;
     setZoom(false);
     const item = items[current];
-    picture.hidden = false;
+    stopVideo();
+    video.hidden = !item.poster;
+    picture.hidden = !video.hidden;
     error.hidden = true;
     zoom.disabled = false;
-    image.alt = item.caption;
-    image.style.objectPosition = `${item.position ?? 50}% center`;
-    image.src = item.href;
+    if (item.poster) {
+      video.setAttribute('aria-label', item.caption);
+      video.poster = item.poster;
+      video.src = item.href;
+      video.muted = true;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Native controls remain available when autoplay is blocked.
+        video.play().catch(() => {});
+      }
+    } else {
+      image.alt = item.caption;
+      image.style.objectPosition = `${item.position ?? 50}% center`;
+      image.src = item.href;
+    }
+    error.querySelector('a').textContent = item.poster ? '원본 영상 열기' : '원본 이미지 열기';
     error.querySelector('a').href = item.href;
     get('.viewer-caption').textContent = item.label || item.caption;
     get('.viewer-count').value = `${current + 1} / ${items.length}`;
@@ -174,6 +197,7 @@
   tools.hidden = false;
   get('.viewer-close').onclick = () => modal.close();
   modal.addEventListener('close', () => {
+    stopVideo();
     setZoom(false);
     image.removeAttribute('src');
     opener?.focus({preventScroll: true});
@@ -181,18 +205,22 @@
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
   get('.viewer-prev').onclick = () => display(current - 1);
   get('.viewer-next').onclick = () => display(current + 1);
-  zoom.onclick = () => setZoom(!stage.classList.contains('is-zoomed'));
+  zoom.onclick = () => setZoom(!modal.classList.contains('is-zoomed'));
   picture.onclick = event => {
     if (suppressClick && event.detail) return;
     const rect = image.getBoundingClientRect();
     const point = event.detail ? [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height] : [];
-    setZoom(!stage.classList.contains('is-zoomed'), ...point);
+    setZoom(!modal.classList.contains('is-zoomed'), ...point);
   };
-  image.addEventListener('error', () => {
+  function showError() {
+    setZoom(false);
     picture.hidden = true;
+    video.hidden = true;
     error.hidden = false;
     zoom.disabled = true;
-  });
+  }
+  image.addEventListener('error', () => { if (!picture.hidden) showError(); });
+  video.addEventListener('error', () => { if (video.error && !video.hidden) showError(); });
   modal.addEventListener('cancel', event => {
     if (modal.classList.contains('is-zoomed')) {
       event.preventDefault();
@@ -200,7 +228,7 @@
     }
   });
   modal.addEventListener('keydown', event => {
-    if (modal.classList.contains('is-zoomed') || items.length < 2 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target === video || modal.classList.contains('is-zoomed') || items.length < 2 || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       display(current + (event.key === 'ArrowRight' ? 1 : -1));
@@ -208,7 +236,7 @@
   });
   stage.addEventListener('pointerdown', () => { suppressClick = false; });
   stage.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !modal.classList.contains('is-zoomed') ? event.touches[0] : null;
+    start = event.target !== video && event.touches.length === 1 && !modal.classList.contains('is-zoomed') ? event.touches[0] : null;
   }, {passive: true});
   stage.addEventListener('touchend', event => {
     if (!start || items.length < 2) return;

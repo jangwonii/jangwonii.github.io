@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e1eeff">
   <title>이장원 · AI 엔지니어</title>
   <link rel="stylesheet" href="./styles.css?v=preview-1">
-  <link rel="stylesheet" href="./gallery/gallery.css?v=preview-1">
-  <script src="./gallery/gallery.js?v=preview-1" defer></script>
+  <link rel="stylesheet" href="./gallery/gallery.css?v=demo-1">
+  <script src="./gallery/gallery.js?v=demo-1" defer></script>
   <script src="./explorer.js?v=finder-1" defer></script>
 </head>
 <body>
@@ -407,10 +407,11 @@
                 </summary>
                 <div class="detail-content">
                   <div class="captures">
-                    <a href="./gallery/yolo-sam2-observation.png" data-label="카메라로 두 표식의 위치와 각도 측정" data-caption="실제 카메라 영상에서 마스크와 웨이퍼의 기준점 위치와 각도 차이를 측정한 화면입니다." class="cover" aria-label="Mask Aligner 실험·시연 화면 크게 보기, 총 3장">
-                      <img src="./gallery/yolo-sam2-observation.png" alt="" width="400" height="226" loading="lazy" decoding="async">
-                      <span class="cover-label">실험·시연 화면 · 3장<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
+                    <a href="./gallery/alignment-demo-v4.mp4" type="video/mp4" data-label="정밀 정렬 v4 · 36초" data-caption="마스크와 웨이퍼의 표식을 찾고 회전 각도를 맞춘 뒤 X·Y축 위치를 보정하는 실장비 시연입니다." class="cover" aria-label="Mask Aligner 정밀 정렬 v4 시연 영상 보기, 36초">
+                      <img src="./gallery/alignment-demo-v4.jpg" alt="" width="1118" height="720" loading="lazy" decoding="async">
+                      <span class="cover-label">정밀 정렬 v4 시연 · 36초<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M2 9v5h5M2 14l5-5"/></svg></span>
                     </a>
+                    <a href="./gallery/yolo-sam2-observation.png" data-label="카메라로 두 표식의 위치와 각도 측정" data-caption="실제 카메라 영상에서 마스크와 웨이퍼의 기준점 위치와 각도 차이를 측정한 화면입니다." hidden></a>
                     <a href="./gallery/key-pipeline-stages.png" data-label="YOLO·SAM2 인식 실험" data-caption="표식 후보를 찾고 영역을 분할해 중심을 구하는 YOLO·SAM2 인식 실험입니다." hidden></a>
                     <a href="./gallery/video-alignment-finish.jpg" data-label="정렬을 마친 제어 앱 화면" data-caption="장비 시연 영상에서 회전과 X·Y 위치 보정을 마친 뒤 제어 앱에 정렬 완료가 표시된 장면입니다." hidden></a>
                   </div>
@@ -418,7 +419,7 @@
                     <p>카메라로 마스크와 웨이퍼의 어긋남을 측정해 노광 장비를 자동 정렬하는 시스템</p>
                     <div class="project-highlight">
                       <strong>124.98&nbsp;px → 0.406&nbsp;px</strong>
-                      <span>OpenCV 실장비 재시험 1회 · 두 표식의 중심 거리</span>
+                      <span>두 표식의 중심 거리 · 별도 실장비 재시험 1회(10월 12일)</span>
                     </div>
                     <dl class="project-meta">
                       <div><dt>담당</dt><dd>영상으로 표식의 각도 측정, 웨이퍼 이송과 장비 복귀 제어</dd></div>

@@ -213,6 +213,11 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-caption { color: #495769; font-size: 14px; font-weight: 500; line-height: 1.5; }
 .viewer-count { min-width: 38px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
 .viewer-stage { min-height: 0; align-self: center; }
+.viewer-video {
+  display: block; width: 100%; min-width: 0; max-height: 100%; aspect-ratio: 1118 / 720;
+  object-fit: contain; background: #111; border-radius: 8px; box-shadow: 0 6px 20px #173b6717;
+}
+.is-zoomed .viewer-video { height: 100%; }
 .viewer-picture {
   display: block; width: 100%; cursor: zoom-in; margin-inline: auto; touch-action: pan-y pinch-zoom;
 }
